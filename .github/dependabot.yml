@@ -4,20 +4,18 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Keep the published package's dependency ranges as wide as they are.
+    versioning-strategy: increase-if-necessary
     groups:
+      security:
+        applies-to: security-updates
+        patterns:
+          - '*'
       minor-and-patch:
         update-types:
           - minor
           - patch
     open-pull-requests-limit: 5
-    # TanStack Router/Start are pinned via pnpm.overrides because of version
-    # skew across the @tanstack/start-* packages. Dependabot bumping these
-    # individually breaks the example app's typecheck (see KNOWN_ISSUES.md).
-    # Upgrade them together, by hand, when the ecosystem catches up.
-    ignore:
-      - dependency-name: '@tanstack/react-router'
-      - dependency-name: '@tanstack/react-start'
-      - dependency-name: '@tanstack/start-*'
 
   - package-ecosystem: github-actions
     directory: /

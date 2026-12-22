@@ -27,32 +27,26 @@
     "typecheck": "pnpm run test:types"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "@svitejs/changesets-changelog-github-compact": "^1.2.0",
-    "@tanstack/eslint-config": "0.4.0",
-    "@types/node": "^26.6.4",
-    "eslint": "^10.11.0",
+    "@tanstack/eslint-config": "0.5.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "happy-dom": "^20.14.5",
     "nx": "^23.2.1",
     "premove": "^4.0.0",
-    "prettier": "^3.9.9",
+    "prettier": "^3.10.1",
     "publint": "^0.3.25",
-    "tsdown": "^0.23.0",
+    "tsdown": "^0.23.7",
     "typescript": "6.0.3",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "start-toast-core": "workspace:*",
     "react-start-toast": "workspace:*"
   },
   "pnpm": {
-    "//": "Workspace-only pins — see examples/react/basic/KNOWN_ISSUES.md. Pins coherent 1.167.x versions of TSS internals so the example app's dev server boots; latest TSS has a plugin-core/server-core version skew that breaks `pnpm dev`. Production builds and the published lib are unaffected.",
-    "overrides": {
-      "@tanstack/start-plugin-core": "1.167.34",
-      "@tanstack/start-server-core": "1.167.19",
-      "@tanstack/start-client-core": "1.167.17"
-    },
     "onlyBuiltDependencies": [
       "esbuild",
       "nx",

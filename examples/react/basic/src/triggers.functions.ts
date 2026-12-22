@@ -32,7 +32,7 @@ export function isTriggerKey(value: string): value is TriggerKey {
 }
 
 export const triggerFn = createServerFn({ method: 'POST' })
-  .inputValidator((data: { type: string }) => {
+  .validator((data: { type: string }) => {
     if (!isTriggerKey(data.type)) {
       throw new Error(`Unknown trigger: ${data.type}`)
     }
