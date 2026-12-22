@@ -15,3 +15,16 @@ pnpm --filter @tanstack-start-toast/example-basic dev
 The `notify` callback in this example appends rows to a `#toast-feed` div so the flow is
 visible without a toast UI dependency. In a real app you'd replace it with sonner /
 react-toastify / your own component.
+
+## Verifying the lib against multiple TSS versions
+
+The lib's runtime works against any TSS version where the consumer's own app boots. To verify against a specific version yourself:
+
+```sh
+# In a fresh consumer app:
+pnpm add react-start-toast
+pnpm add @tanstack/react-start@<target-version>
+# Wire up per the lib README, then exercise a flow that goes through redirectWithSuccess.
+```
+
+If the consumer app's `pnpm build && pnpm start` boots cleanly, the lib will work.

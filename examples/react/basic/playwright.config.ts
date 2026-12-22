@@ -14,11 +14,6 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    // Use the production build instead of `pnpm dev` — TSS dev mode is
-    // currently broken by upstream version skew between start-server-core
-    // and start-plugin-core, which manifests as a Vite import-analysis
-    // error overlay that breaks hydration. Production build is unaffected
-    // and exercises the same lib code.
     command: 'pnpm build && pnpm start',
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
